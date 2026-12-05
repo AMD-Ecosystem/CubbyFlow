@@ -151,14 +151,12 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND WIN32)
 	)
 endif ()
 
-# hipcc/clang flags warnings nvcc does not on the existing CUDA sources. These
-# must come AFTER -Werror (clang honors a later -Wno-* over an earlier -Werror),
-# so append them at the end and scope to the HIP language only.
+# hipcc/clang flags unused private fields in the existing CUDA functors, which
+# nvcc does not. This must come AFTER -Werror (clang honors a later -Wno-* over
+# an earlier -Werror), so append it at the end and scope it to HIP only.
 if (USE_HIP)
 	set(DEFAULT_COMPILE_OPTIONS ${DEFAULT_COMPILE_OPTIONS}
-		$<$<COMPILE_LANGUAGE:HIP>:-Wno-reorder-ctor>
 		$<$<COMPILE_LANGUAGE:HIP>:-Wno-unused-private-field>
-		$<$<COMPILE_LANGUAGE:HIP>:-Wno-unused-variable>
 	)
 endif ()
 
