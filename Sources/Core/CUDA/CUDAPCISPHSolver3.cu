@@ -284,8 +284,7 @@ class ComputePressureForces
                                  const float4* positions,
                                  float4* pressureForces, const float* densities,
                                  const float* pressures)
-        : m_mass(m),
-          m_massSquared(m * m),
+        : m_massSquared(m * m),
           m_spikyKernel(h),
           m_neighborStarts(neighborStarts),
           m_neighborEnds(neighborEnds),
@@ -334,7 +333,6 @@ class ComputePressureForces
     }
 
  private:
-    float m_mass;
     float m_massSquared;
     CUDASPHSpikyKernel3 m_spikyKernel;
     const uint32_t* m_neighborStarts;
