@@ -289,8 +289,6 @@ void CUDAParticleSystemData3::BuildNeighborLists(float maxSearchRadius)
     m_neighborStarts.Resize(m_numberOfParticles);
     m_neighborEnds.Resize(m_numberOfParticles);
 
-    auto neighborStarts = m_neighborStarts.View();
-
     // Count nearby points
     thrust::for_each(
         thrust::counting_iterator<size_t>(0),

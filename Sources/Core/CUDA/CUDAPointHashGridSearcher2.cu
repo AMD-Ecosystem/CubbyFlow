@@ -84,7 +84,6 @@ void CUDAPointHashGridSearcher2::Build(
     m_points = points;
 
     // Initialize index tables
-    size_t numberOfGrids = m_startIndexTable.Length();
     unsigned int numBlocks, numThreads;
     CUDAComputeGridSize(static_cast<unsigned int>(numberOfPoints), 256,
                         numBlocks, numThreads);

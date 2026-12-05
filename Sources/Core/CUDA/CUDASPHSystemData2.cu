@@ -34,8 +34,6 @@ void CUDASPHSystemData2::BuildNeighborListsAndUpdateDensities()
     m_neighborStarts.Resize(n);
     m_neighborEnds.Resize(n);
 
-    auto neighborStarts = m_neighborStarts.View();
-
     // Count nearby points
     thrust::for_each(
         thrust::counting_iterator<size_t>(0),
