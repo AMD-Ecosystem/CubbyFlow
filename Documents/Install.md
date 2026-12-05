@@ -112,6 +112,20 @@ make
 
 `CMAKE_HIP_ARCHITECTURES` accepts a semicolon-separated list of AMD GPU targets (for example `gfx90a` or `gfx1100`); when omitted, CMake detects the GPU installed in the build host. A working ROCm installation with HIP is required, and `hipcc` should be on the path so CMake can enable the HIP language.
 
+On Windows, the Visual Studio generator does not support HIP and CMake cannot mix MSVC with ROCm's clang, so use Ninja and the ROCm clang driver for all three languages, with `ROCM` set to the ROCm SDK root:
+
+```bat
+set ROCM=C:/path/to/rocm
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DUSE_HIP=ON -DCMAKE_HIP_ARCHITECTURES=gfx1151 ^
+    -DCMAKE_C_COMPILER=%ROCM%/lib/llvm/bin/clang.exe ^
+    -DCMAKE_CXX_COMPILER=%ROCM%/lib/llvm/bin/clang++.exe ^
+    -DCMAKE_HIP_COMPILER=%ROCM%/lib/llvm/bin/clang++.exe ^
+    -DCMAKE_PREFIX_PATH=%ROCM%
+cmake --build build
+```
+
+The executables are written to `build\bin` and need the HIP runtime DLLs (`amdhip64_7.dll`, `amd_comgr*.dll`) from the ROCm SDK next to them or on `PATH`.
+
 ### Running Tests
 
 There are two different tests in the codebase including the unit test and manual test. For the detailed instruction on how to run those tests, please checkout the documentation page from [the project website](https://utilforever.github.io/CubbyFlow/Documentation/).
