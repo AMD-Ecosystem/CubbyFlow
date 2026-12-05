@@ -27,6 +27,8 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
         /wd4310       # -> disable warning: cast truncates constant value (because of cnpy)
         /wd4996       # -> disable warning: non-Standard std::tr1 namespace and TR1-only machinery (because of gtest)
         )
+endif ()
+if (WIN32)
     add_definitions(-D_USE_MATH_DEFINES) # for M_PI
 endif ()
 
