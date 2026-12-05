@@ -124,7 +124,7 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DUSE_HIP=ON -DCMAKE_HIP
 cmake --build build
 ```
 
-The executables are written to `build\bin` and need the HIP runtime DLLs (`amdhip64_7.dll`, `amd_comgr*.dll`) from the ROCm SDK next to them or on `PATH`.
+The executables are written to `build\bin`; copy the HIP runtime DLLs from the ROCm SDK (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to them, since a copy the GPU driver installed in System32 would otherwise be loaded first.
 
 ### Running Tests
 
