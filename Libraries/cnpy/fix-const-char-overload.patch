@@ -1,0 +1,26 @@
+diff --git a/cnpy.cpp b/cnpy.cpp
+index 2d28578..4d1e6ae 100644
+--- a/cnpy.cpp
++++ b/cnpy.cpp
+@@ -49,7 +49,7 @@ template<> std::vector<char>& cnpy::operator+=(std::vector<char>& lhs, const std
+     return lhs;
+ }
+ 
+-template<> std::vector<char>& cnpy::operator+=(std::vector<char>& lhs, const char* rhs) {
++std::vector<char>& cnpy::operator+=(std::vector<char>& lhs, const char* rhs) {
+     //write in little endian
+     size_t len = strlen(rhs);
+     lhs.reserve(len);
+diff --git a/cnpy.h b/cnpy.h
+index 0d3bb4c..98e5475 100644
+--- a/cnpy.h
++++ b/cnpy.h
+@@ -82,7 +82,7 @@ namespace cnpy {
+     }
+ 
+     template<> std::vector<char>& operator+=(std::vector<char>& lhs, const std::string rhs);
+-    template<> std::vector<char>& operator+=(std::vector<char>& lhs, const char* rhs);
++    std::vector<char>& operator+=(std::vector<char>& lhs, const char* rhs);
+ 
+ 
+     template<typename T> void npy_save(std::string fname, const T* data, const std::vector<size_t> shape, std::string mode = "w") {
