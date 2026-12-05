@@ -42,8 +42,8 @@ class InitializeBuffersAndComputeForces
           m_densities(densities),
           m_pressures(pressures),
           m_pressureForces(pressureForces),
-          m_densityErrors(densityErrors),
-          m_densitiesPredicted(densitiesPredicted)
+          m_densitiesPredicted(densitiesPredicted),
+          m_densityErrors(densityErrors)
     {
         // Do nothing
     }
@@ -216,8 +216,8 @@ class ComputeDensityError
           m_neighborLists(neighborLists),
           m_positions(positions),
           m_pressures(pressures),
-          m_densityErrors(densityErrors),
           m_densitiesPredicted(densitiesPredicted),
+          m_densityErrors(densityErrors),
           m_stdKernel(h)
     {
         // Do nothing

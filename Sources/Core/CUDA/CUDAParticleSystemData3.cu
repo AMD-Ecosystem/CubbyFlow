@@ -42,16 +42,16 @@ CUDAParticleSystemData3::CUDAParticleSystemData3(
 
 CUDAParticleSystemData3::CUDAParticleSystemData3(
     CUDAParticleSystemData3&& other) noexcept
-    : m_numberOfParticles(std::exchange(other.m_numberOfParticles, 0)),
+    : m_neighborSearcher(std::move(other.m_neighborSearcher)),
+      m_neighborStarts(std::move(other.m_neighborStarts)),
+      m_neighborEnds(std::move(other.m_neighborEnds)),
+      m_neighborLists(std::move(other.m_neighborLists)),
+      m_numberOfParticles(std::exchange(other.m_numberOfParticles, 0)),
       m_positionIdx(std::exchange(other.m_positionIdx, 0)),
       m_velocityIdx(std::exchange(other.m_velocityIdx, 0)),
       m_intDataList(std::move(other.m_intDataList)),
       m_floatDataList(std::move(other.m_floatDataList)),
-      m_vectorDataList(std::move(other.m_vectorDataList)),
-      m_neighborSearcher(std::move(other.m_neighborSearcher)),
-      m_neighborStarts(std::move(other.m_neighborStarts)),
-      m_neighborEnds(std::move(other.m_neighborEnds)),
-      m_neighborLists(std::move(other.m_neighborLists))
+      m_vectorDataList(std::move(other.m_vectorDataList))
 {
     // Do nothing
 }
